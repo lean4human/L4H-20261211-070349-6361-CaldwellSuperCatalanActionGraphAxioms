@@ -24,6 +24,30 @@
           "value": "该猜想将一个具体的加权路径增长规则与中心二项式系数联系起来，并刻画其生成的每棵有根子树的递归结构。"
         }
       },
+      "review": {
+        "boundary_cases": "The isolated initial root and the trivial path are included. The whole graph can compare with its own stage using shift zero.",
+        "correspondence": {
+          "conclusion": "The count of vertices bearing the current stage label equals the prescribed value at every stage. For each rooted descendant subtree, there is a comparison graph from the same or an earlier stage whose uniformly increased labels give a rooted directed label-preserving isomorphism.",
+          "correspondence": "Stage labels identify the newly appended vertices. A recursive bijection of child positions preserves directed adjacency and preserves labels after one common shift to the comparison graph.",
+          "definitions": "Definition One dot Five gives directed descendants and induced rooted subtrees. Definitions Five dot One and Five dot Two specify the factorial quotient and the growth rule.",
+          "hypotheses": "The stage is any nonnegative integer. The graph sequence is fixed by the lone initial root and the weighted addition of new leaves using paths in the old graph.",
+          "reviewer": "site-review-CKp_o8OdAVxtKxqDQTEbDFZSMz6U89gDZ57InmcCjhc",
+          "scope": "The fixed graph sequence and the zero first super Catalan argument are exactly the original scope. The authors discuss the third axiom before posing the two-axiom conjecture.",
+          "source_statement": "Conjecture Five dot Three on page fifteen of the first arXiv version asks for the first and second axioms on every graph of Definition Five dot Two."
+        },
+        "dependencies": "The target imports Mathlib. The fixed Trureturing invariant proves exactness of growth division for every rooted subtree of a generated graph. The target states both graph axioms, and the fixed formal weighted table identity supplies the input to the written count argument.",
+        "domains": "Stages, labels, lengths, path counts and shifts are natural numbers. The factorial quotient and count equality use rational numbers.",
+        "evidence": {
+          "audit_sha256": "0e60979fdef07d964ef63c3909fb48cf30dd57105b1ae48ffeca4967657489f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ff239939d6f1474d96a2afc8eea0c056b8024bdfa3144a40d02bc44021bd218"
+        },
+        "nonvacuity": "Every natural stage gives an actual graph, and every vertex determines a rooted descendant subtree by child positions.",
+        "preparer": "site-publication-a51112af890841230a0736e474e9dd434e28da12",
+        "reviewer": "site-review-CKp_o8OdAVxtKxqDQTEbDFZSMz6U89gDZ57InmcCjhc",
+        "source_sha256": "ad999d8447ad15fc143ad135a2456a243cf939b27f006c14b43b24095f62b9de",
+        "target_digest": "3bf7034e9a0776a822feae22ca95825d0f227f413ee9143324eabd3f8c75486e"
+      },
       "source": {
         "authors": [
           "Drew Caldwell",
@@ -41,7 +65,7 @@
         "revision": "a51112af890841230a0736e474e9dd434e28da12",
         "sha256": "ad999d8447ad15fc143ad135a2456a243cf939b27f006c14b43b24095f62b9de"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3bf7034e9a0776a822feae22ca95825d0f227f413ee9143324eabd3f8c75486e"
     }
   }
