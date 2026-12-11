@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For nonnegative integers \\(m,n\\), define the super Catalan numbers by\n\\[\nS(m,n)=\\frac{(2m)!(2n)!}{m!\\,n!\\,(m+n)!}.\n\\]",
+      "id": "super-catalan",
+      "lean_fragment": "def scSuperCatalan (m n : ℕ) : ℚ :=\n  ((2 * m).factorial * (2 * n).factorial : ℚ) /\n    (m.factorial * n.factorial * (m + n).factorial)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph \\(G_0\\) has one vertex labeled \\(0\\) and no edges. To obtain \\(G_{n+1}\\), retain \\(G_n\\).",
+      "id": "base-and-retention",
+      "lean_fragment": "def scGrow (n : ℕ) (tree : ScTree) : ScTree :=\n  ScTree.rec (motive_1 := fun _ => ScTree) (motive_2 := fun _ => List ScTree)\n    (fun label children grown => .node label (grown ++\n      List.replicate\n        (Finset.sum (Finset.range (n + 1))\n          (fun r => scPaths (.node label children) r n * 2 / 2 ^ r))\n        (.node (n + 1) [])))\n    [] (fun _ _ child grown => child :: grown) tree\n\ndef scGraph : ℕ → ScTree\n  | 0 => .node 0 []\n  | n + 1 => scGrow n (scGraph n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each vertex \\(v\\) of \\(G_n\\) and each integer \\(0\\le\\ell\\le n\\), let \\(p_n(v,\\ell)\\) be the number of directed paths of length \\(\\ell\\) from \\(v\\) to a vertex labeled \\(n\\) in \\(G_n\\). Include the path of length zero from \\(v\\) to itself when its label is \\(n\\).",
+      "id": "old-paths",
+      "lean_fragment": "def scPaths : ScTree → ℕ → ℕ → ℕ\n  | .node label _, 0, target => if label = target then 1 else 0\n  | .node _ children, r + 1, target =>\n      (children.map (fun child => scPaths child r target)).sum\ntermination_by structural _ r _ => r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Attach\n\\[\n\\frac{2p_n(v,\\ell)}{2^\\ell}\n\\]\ndistinct new vertices labeled \\(n+1\\), with one directed edge from \\(v\\) to each new vertex.",
+      "id": "weighted-attachment",
+      "lean_fragment": "def scGrow (n : ℕ) (tree : ScTree) : ScTree :=\n  ScTree.rec (motive_1 := fun _ => ScTree) (motive_2 := fun _ => List ScTree)\n    (fun label children grown => .node label (grown ++\n      List.replicate\n        (Finset.sum (Finset.range (n + 1))\n          (fun r => scPaths (.node label children) r n * 2 / 2 ^ r))\n        (.node (n + 1) [])))\n    [] (fun _ _ child grown => child :: grown) tree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The stage index $n$ ranges over all nonnegative integers. Use the fixed construction in the statement and count paths in the old graph at each step.",
+      "id": "all-stages",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (scCountLabel (scGraph n) n : ℚ) = scSuperCatalan 0 n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. The initial graph has \\(S(0,0)=1\\) vertex. For every integer \\(n\\ge 1\\), the step from \\(G_{n-1}\\) to \\(G_n\\) adds exactly \\(S(0,n)\\) vertices, each labeled \\(n\\).",
+      "id": "axiom-one",
+      "lean_fragment": "(scCountLabel (scGraph n) n : ℚ) = scSuperCatalan 0 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every integer \\(n\\ge 0\\) and every vertex \\(v\\) of \\(G_n\\), take the induced subtree on \\(v\\) and all its directed descendants, rooted at \\(v\\). There is an integer \\(0\\le k\\le n\\) such that this subtree is isomorphic to \\(G_k\\) as a rooted directed tree after increasing all labels of \\(G_k\\) by the same nonnegative integer. The isomorphism preserves the resulting labels.",
+      "id": "axiom-two",
+      "lean_fragment": "inductive ScSubtree (subtree : ScTree) : ScTree → Prop where\n  | root : ScSubtree subtree subtree\n  | child {label : ℕ} {children : List ScTree} (i : Fin children.length) :\n      ScSubtree subtree (children.get i) → ScSubtree subtree (.node label children)\n\n-- The bijection of child positions permits arbitrary sibling order.\ninductive ScShiftedIso (shift : ℕ) : ScTree → ScTree → Prop where\n  | node {a b : ℕ} {cs ds : List ScTree} (label_eq : a = b + shift)\n      (matching : Fin cs.length ≃ Fin ds.length)\n      (children_iso : ∀ i : Fin cs.length, ScShiftedIso shift (cs.get i) (ds.get (matching i))) :\n      ScShiftedIso shift (.node a cs) (.node b ds)\n\n-- The growth rule appends only vertices of the new stage label.\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (scCountLabel (scGraph n) n : ℚ) = scSuperCatalan 0 n ∧\n    (∀ subtree : ScTree, ScSubtree subtree (scGraph n) →\n      ∃ k shift : ℕ, k ≤ n ∧ ScShiftedIso shift subtree (scGraph k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a51112af890841230a0736e474e9dd434e28da12",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts paths in the old graph and weights the new leaves by path length. It requires the vertex count at every stage and, for every subtree, a rooted directed isomorphism with a graph from an earlier or the same stage after a uniform upward shift of its labels.",
+      "credit": "Drew Caldwell, Ali Cochran, Nathan Glisson, Bryce Jennings, Katy McDicken, Luke Proctor, Sarah Klanderman, and Amelia Tebbe posed the conjecture. The Trureturing dossier proves both axioms in writing. Its counting argument uses the formal weighted path table identity, and its induction proves the shifted subtree isomorphism.",
+      "motivation": "The conjecture asks whether a specific rule for attaching leaves gives central binomial vertex counts and reproduces a graph from the sequence inside each rooted subtree.",
+      "statement": "For nonnegative integers \\(m,n\\), define the super Catalan numbers by\n\\[\nS(m,n)=\\frac{(2m)!(2n)!}{m!\\,n!\\,(m+n)!}.\n\\]\nConstruct directed, labeled trees \\(G_n\\) as follows. The graph \\(G_0\\) has one vertex labeled \\(0\\) and no edges. To obtain \\(G_{n+1}\\), retain \\(G_n\\). For each vertex \\(v\\) of \\(G_n\\) and each integer \\(0\\le\\ell\\le n\\), let \\(p_n(v,\\ell)\\) be the number of directed paths of length \\(\\ell\\) from \\(v\\) to a vertex labeled \\(n\\) in \\(G_n\\). Include the path of length zero from \\(v\\) to itself when its label is \\(n\\). Attach\n\\[\n\\frac{2p_n(v,\\ell)}{2^\\ell}\n\\]\ndistinct new vertices labeled \\(n+1\\), with one directed edge from \\(v\\) to each new vertex.\n\nShow that both of the following hold.\n\n1. The initial graph has \\(S(0,0)=1\\) vertex. For every integer \\(n\\ge 1\\), the step from \\(G_{n-1}\\) to \\(G_n\\) adds exactly \\(S(0,n)\\) vertices, each labeled \\(n\\).\n2. For every integer \\(n\\ge 0\\) and every vertex \\(v\\) of \\(G_n\\), take the induced subtree on \\(v\\) and all its directed descendants, rooted at \\(v\\). There is an integer \\(0\\le k\\le n\\) such that this subtree is isomorphic to \\(G_k\\) as a rooted directed tree after increasing all labels of \\(G_k\\) by the same nonnegative integer. The isomorphism preserves the resulting labels.",
+      "title": "Caldwell et al.’s conjecture on super Catalan action graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标在旧图中计数路径，按路径长度加权添叶。目标要求各阶段满足顶点数等式，并要求每棵子树与同阶段或较早阶段的图统一上移标签后的有根有向树同构。",
+      "credit": "本猜想由 Drew Caldwell、Ali Cochran、Nathan Glisson、Bryce Jennings、Katy McDicken、Luke Proctor、Sarah Klanderman 和 Amelia Tebbe 提出。Trureturing 档案给出两项公理的书面证明，第一项使用已形式化的加权路径表恒等式，第二项用归纳证明移标子树同构。",
+      "motivation": "该猜想询问一条具体的加权添叶规则是否使各阶段的顶点数满足规定的中心二项式系数，并使每棵有根子树都能与该序列中的某张图对应。",
+      "statement": "对非负整数 \\(m,n\\)，定义超卡特兰数\n\\[\nS(m,n)=\\frac{(2m)!(2n)!}{m!\\,n!\\,(m+n)!}.\n\\]\n按下述规则构造有向带标号树 \\(G_n\\)。\\(G_0\\) 只有一个标号为 \\(0\\) 的顶点，没有边。构造 \\(G_{n+1}\\) 时保留 \\(G_n\\)。对 \\(G_n\\) 的每个顶点 \\(v\\) 及每个整数 \\(0\\le\\ell\\le n\\)，令 \\(p_n(v,\\ell)\\) 为 \\(G_n\\) 中从 \\(v\\) 出发、终点标号为 \\(n\\) 的长度为 \\(\\ell\\) 的有向路径数。若 \\(v\\) 的标号为 \\(n\\)，则计入从 \\(v\\) 到自身的零长度路径。添上\n\\[\n\\frac{2p_n(v,\\ell)}{2^\\ell}\n\\]\n个互异的新顶点，标号均为 \\(n+1\\)，并从 \\(v\\) 向每个新顶点各连一条有向边。\n\n证明以下两项均成立。\n\n1. 初始图有 \\(S(0,0)=1\\) 个顶点。对每个整数 \\(n\\ge 1\\)，从 \\(G_{n-1}\\) 到 \\(G_n\\) 恰好新增 \\(S(0,n)\\) 个顶点，其标号均为 \\(n\\)。\n2. 对每个整数 \\(n\\ge 0\\) 和 \\(G_n\\) 的每个顶点 \\(v\\)，取由 \\(v\\) 及其所有有向后代诱导出的以 \\(v\\) 为根的子树。存在整数 \\(0\\le k\\le n\\)，将 \\(G_k\\) 的所有顶点标号统一增加同一个非负整数后，所得的有根有向树与该子树同构，且同构保持平移后的标号。",
+      "title": "Caldwell 等人关于超卡特兰数作用图的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-070349-6361-CaldwellSuperCatalanActionGraphAxioms",
+  "review_scope": {
+    "boundary_cases": "The isolated initial root and the trivial path are included. The whole graph can compare with its own stage using shift zero.",
+    "correspondence": {
+      "conclusion": "The count of vertices bearing the current stage label equals the prescribed value at every stage. For each rooted descendant subtree, there is a comparison graph from the same or an earlier stage whose uniformly increased labels give a rooted directed label-preserving isomorphism.",
+      "correspondence": "Stage labels identify the newly appended vertices. A recursive bijection of child positions preserves directed adjacency and preserves labels after one common shift to the comparison graph.",
+      "definitions": "Definition One dot Five gives directed descendants and induced rooted subtrees. Definitions Five dot One and Five dot Two specify the factorial quotient and the growth rule.",
+      "hypotheses": "The stage is any nonnegative integer. The graph sequence is fixed by the lone initial root and the weighted addition of new leaves using paths in the old graph.",
+      "reviewer": "site-review-CKp_o8OdAVxtKxqDQTEbDFZSMz6U89gDZ57InmcCjhc",
+      "scope": "The fixed graph sequence and the zero first super Catalan argument are exactly the original scope. The authors discuss the third axiom before posing the two-axiom conjecture.",
+      "source_statement": "Conjecture Five dot Three on page fifteen of the first arXiv version asks for the first and second axioms on every graph of Definition Five dot Two."
+    },
+    "dependencies": "The target imports Mathlib. The fixed Trureturing invariant proves exactness of growth division for every rooted subtree of a generated graph. The target states both graph axioms, and the fixed formal weighted table identity supplies the input to the written count argument.",
+    "domains": "Stages, labels, lengths, path counts and shifts are natural numbers. The factorial quotient and count equality use rational numbers.",
+    "nonvacuity": "Every natural stage gives an actual graph, and every vertex determines a rooted descendant subtree by child positions.",
+    "preparer": "site-publication-a51112af890841230a0736e474e9dd434e28da12",
+    "reviewer": "site-review-CKp_o8OdAVxtKxqDQTEbDFZSMz6U89gDZ57InmcCjhc",
+    "source_sha256": "ad999d8447ad15fc143ad135a2456a243cf939b27f006c14b43b24095f62b9de",
+    "target_digest": "3bf7034e9a0776a822feae22ca95825d0f227f413ee9143324eabd3f8c75486e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Drew Caldwell",
+      "Ali Cochran",
+      "Nathan Glisson",
+      "Bryce Jennings",
+      "Katy McDicken",
+      "Luke Proctor",
+      "Sarah Klanderman",
+      "Amelia Tebbe"
+    ],
+    "locator": "Conjecture Five dot Three on page fifteen of the first arXiv version. See Definition One dot Five on page three, Definition One dot Seven on page four, Definitions Five dot One and Five dot Two on page fifteen, and Figure Seven with its discussion on pages fifteen and sixteen.",
+    "path": "README.md",
+    "prior_credit": "Caldwell and coauthors posed the two-axiom conjecture. The Trureturing dossier derives the vertex count from its formal proof of Conjecture Five dot Six and gives a paper induction for the shifted subtree isomorphisms.",
+    "revision": "a51112af890841230a0736e474e9dd434e28da12",
+    "sha256": "ad999d8447ad15fc143ad135a2456a243cf939b27f006c14b43b24095f62b9de"
+  },
+  "source_digest": "ad999d8447ad15fc143ad135a2456a243cf939b27f006c14b43b24095f62b9de",
+  "sources": {
+    "README.md": {
+      "sha256": "ad999d8447ad15fc143ad135a2456a243cf939b27f006c14b43b24095f62b9de"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Child list positions represent distinct vertices, including equal subtrees.\ninductive ScTree where\n  | node (label : ℕ) (children : List ScTree)\n\ndef scPaths : ScTree → ℕ → ℕ → ℕ\n  | .node label _, 0, target => if label = target then 1 else 0\n  | .node _ children, r + 1, target =>\n      (children.map (fun child => scPaths child r target)).sum\ntermination_by structural _ r _ => r\n\ndef scGrow (n : ℕ) (tree : ScTree) : ScTree :=\n  ScTree.rec (motive_1 := fun _ => ScTree) (motive_2 := fun _ => List ScTree)\n    (fun label children grown => .node label (grown ++\n      List.replicate\n        (Finset.sum (Finset.range (n + 1))\n          (fun r => scPaths (.node label children) r n * 2 / 2 ^ r))\n        (.node (n + 1) [])))\n    [] (fun _ _ child grown => child :: grown) tree\n\ndef scGraph : ℕ → ScTree\n  | 0 => .node 0 []\n  | n + 1 => scGrow n (scGraph n)\n\ndef scCountLabel (tree : ScTree) (target : ℕ) : ℕ :=\n  ScTree.rec (motive_1 := fun _ => ℕ) (motive_2 := fun _ => List ℕ)\n    (fun label _ counts => (if label = target then 1 else 0) + counts.sum)\n    [] (fun _ _ count counts => count :: counts) tree\n\ndef scSuperCatalan (m n : ℕ) : ℚ :=\n  ((2 * m).factorial * (2 * n).factorial : ℚ) /\n    (m.factorial * n.factorial * (m + n).factorial)\n\n-- Selecting a child position and repeating this step reaches a rooted subtree.\ninductive ScSubtree (subtree : ScTree) : ScTree → Prop where\n  | root : ScSubtree subtree subtree\n  | child {label : ℕ} {children : List ScTree} (i : Fin children.length) :\n      ScSubtree subtree (children.get i) → ScSubtree subtree (.node label children)\n\n-- The bijection of child positions permits arbitrary sibling order.\ninductive ScShiftedIso (shift : ℕ) : ScTree → ScTree → Prop where\n  | node {a b : ℕ} {cs ds : List ScTree} (label_eq : a = b + shift)\n      (matching : Fin cs.length ≃ Fin ds.length)\n      (children_iso : ∀ i : Fin cs.length, ScShiftedIso shift (cs.get i) (ds.get (matching i))) :\n      ScShiftedIso shift (.node a cs) (.node b ds)\n\n-- The growth rule appends only vertices of the new stage label.\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (scCountLabel (scGraph n) n : ℚ) = scSuperCatalan 0 n ∧\n    (∀ subtree : ScTree, ScSubtree subtree (scGraph n) →\n      ∃ k shift : ℕ, k ≤ n ∧ ScShiftedIso shift subtree (scGraph k))\n",
+    "state": "preparing",
+    "target_digest": "3bf7034e9a0776a822feae22ca95825d0f227f413ee9143324eabd3f8c75486e"
+  },
+  "target_id": "proposition"
+}
