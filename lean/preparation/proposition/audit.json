@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At two zero arguments all factorials equal one, giving the starting value required by the first axiom.",
+      "clause": "super-catalan",
+      "conclusion": "The resulting quotient is the super Catalan quantity used as the prescribed vertex count.",
+      "definitions": "The factorial numerator multiplies the two doubled-argument factorials. The denominator has both original factorials and their sum factorial.",
+      "dependencies": "The expression uses Mathlib factorial, natural-to-rational coercions and rational division.",
+      "hypotheses": "Both inputs have type Nat and every denominator factorial is positive. The quotient is taken in the rationals.",
+      "nonvacuity": "Every pair of natural numbers is a valid input, including the pair of zero arguments used at the initial stage.",
+      "quantifiers": "The formula takes two independent nonnegative integer arguments. The conjecture specializes the first to zero.",
+      "scope_and_credit": "Caldwell and coauthors state this convention in Definition Five dot One and cite Stanley.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero stage has one vertex and no edges. At the first growth step that root supplies its trivial path.",
+      "clause": "base-and-retention",
+      "conclusion": "Preserving the old child positions and labels retains the old graph inside the next stage of the sequence.",
+      "definitions": "A node with an empty child list is an isolated root. Recursive growth preserves old child positions and appends only new children.",
+      "dependencies": "The tree representation directs edges outward and distinguishes sibling occurrences even when their subtrees are equal.",
+      "hypotheses": "The initial tree has a single root of label zero. Each growth step takes the whole old graph as input.",
+      "nonvacuity": "The initial constructor gives a concrete graph and the recurrence supplies one at each natural stage.",
+      "quantifiers": "The graph sequence has a fixed tree at each natural stage, obtained by recursion from the previous stage.",
+      "scope_and_credit": "The fixed base and retention convention come from the authors’ Definition Five dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-length path is counted once when starting and terminal labels agree, and otherwise contributes zero.",
+      "clause": "old-paths",
+      "conclusion": "The natural count is exactly the number of old directed paths of the given length with final label equal to the stage.",
+      "definitions": "A positive length path starts with a child edge and continues in that child. Summation preserves multiplicities.",
+      "dependencies": "The definition recurses on natural path length and is fed the old subtree by the growth rule.",
+      "hypotheses": "The input tree is the old subtree of the start vertex. All directed continuations stay inside that subtree.",
+      "nonvacuity": "At stage zero the root contributes a trivial path, so the equality test allows a concrete counted path.",
+      "quantifiers": "The count applies to every old vertex and every allowed length, with terminal label fixed to the old stage.",
+      "scope_and_credit": "Definition Five dot Two states the per-vertex count, and the discussion of the third axiom explicitly includes trivial paths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the denominator is one. At stage zero the unique trivial path contributes two new leaves.",
+      "clause": "weighted-attachment",
+      "conclusion": "Each new child position is a distinct leaf of the next label reached by one outward edge from the old vertex.",
+      "definitions": "Each summand multiplies the path count by two and divides by two to the path length. The sum is the leaf replication count.",
+      "dependencies": "The formula reads the old child list, while the recursively grown child list retains the existing child positions.",
+      "hypotheses": "The fixed upstream growth invariant makes natural division exact on generated subtrees, and the denominator is positive.",
+      "nonvacuity": "A vanishing path count contributes zero leaves, and the isolated first root yields a nonzero attachment count.",
+      "quantifiers": "For each old vertex the length index covers zero through the old stage, including both endpoints.",
+      "scope_and_credit": "The weight is the one in Definition Five dot Two. The fixed Trureturing invariant justifies the natural division encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The stage quantifier includes zero and every successor beginning with stage one.",
+      "clause": "all-stages",
+      "conclusion": "Both clauses apply at every stage, with the growth step using the graph from before that step.",
+      "definitions": "The natural stage indices used in the assumptions are exactly the indices of the recursively defined graphs.",
+      "dependencies": "The definitions scGraph and scGrow implement the stage convention. The statement quantifies over all stages without an additional premise.",
+      "hypotheses": "The construction is fixed and all paths for a growth step are counted in its old graph.",
+      "nonvacuity": "The domain includes zero and the recursion gives a specified graph for every natural stage.",
+      "quantifiers": "The outer natural quantifier ranges over every stage and governs both mathematical conclusions.",
+      "scope_and_credit": "The scope is each graph constructed by Definition Five dot Two, as stipulated by the authors in Conjecture Five dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At stage zero the count is one and the factorial quotient is one. The isolated root is built into the fixed base.",
+      "clause": "axiom-one",
+      "conclusion": "At a positive stage the count of vertices with its label is exactly the count of newly added vertices, and must equal the specified super Catalan value.",
+      "definitions": "The count traverses every child-list position, compares its label with the stage label and casts the natural total to the rationals.",
+      "dependencies": "The dossier uses the exactness invariant and partitions the attachment counts by old vertex label. The fixed weighted table identity gives the desired positive-stage count, and the initial count follows from the isolated root and the factorial quotient at zero.",
+      "hypotheses": "Old labels remain unchanged and are smaller than the new stage label. Each new leaf gets that new label.",
+      "nonvacuity": "At positive stages this equality constrains the actual number of leaves added over all old vertices.",
+      "quantifiers": "Every natural stage is covered, including the initial graph and every step into a positive stage.",
+      "scope_and_credit": "This is the first axiom of Definition One dot Seven for the authors’ fixed graph sequence in Conjecture Five dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole graph can use its own stage and shift zero. A newly born leaf can use the initial graph with the shift equal to its label.",
+      "clause": "axiom-two",
+      "conclusion": "The left label equals the right label plus a natural shift at every matched vertex. This raises the labels of the earlier graph and preserves the outward edges.",
+      "definitions": "Following child positions selects the root. The shifted isomorphism matches child positions bijectively and uses the same label shift recursively.",
+      "dependencies": "The recursive child bijections remove any ordering restriction and express rooted directed isomorphism of the finite trees.",
+      "hypotheses": "The subtree is induced by a root and all directed descendants. The comparison stage is at most the current stage.",
+      "nonvacuity": "The subtree predicate includes the whole graph and reaches every vertex occurrence. Equal subtree values have the same isomorphism obligation.",
+      "quantifiers": "For every stage and rooted descendant subtree, the comparison stage and shift may depend on the chosen subtree.",
+      "scope_and_credit": "Figure Seven establishes the upward label convention for the second axiom. In the dossier induction, a vertex starts as an isolated leaf at its birth. At each later step the growth weights agree on corresponding vertices because lengths and terminal labels correspond under the same shift. The witness stage is the current stage minus the birth label.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ff239939d6f1474d96a2afc8eea0c056b8024bdfa3144a40d02bc44021bd218",
+  "repository": "lean4human/L4H-20261211-070349-6361-CaldwellSuperCatalanActionGraphAxioms",
+  "reviewer_operation": "site-review-CKp_o8OdAVxtKxqDQTEbDFZSMz6U89gDZ57InmcCjhc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture Five dot Three asks for both of the first two axioms for the fixed sequence in Definition Five dot Two. The clauses account for the factorial quotient, the isolated initial root, retention of the old graph, all old directed paths including the trivial path, the exact weighted attachment of distinct leaves, and both conclusions at every stage. The discussion of Figure Seven supplies the upward label convention and the third axiom is addressed separately before the conjecture. The cited dossier proves the count from the weighted table identity and proves the subtree conclusion for every vertex by induction from its birth stage.",
+  "source_digest": "ad999d8447ad15fc143ad135a2456a243cf939b27f006c14b43b24095f62b9de",
+  "target_id": "proposition"
+}
