@@ -10,7 +10,7 @@ def scPaths : ScTree → ℕ → ℕ → ℕ
       (children.map (fun child => scPaths child r target)).sum
 termination_by structural _ r _ => r
 
-def scGrow (n : ℕ) (tree : ScTree) : ScTree :=
+noncomputable def scGrow (n : ℕ) (tree : ScTree) : ScTree :=
   ScTree.rec (motive_1 := fun _ => ScTree) (motive_2 := fun _ => List ScTree)
     (fun label children grown => .node label (grown ++
       List.replicate
@@ -19,11 +19,11 @@ def scGrow (n : ℕ) (tree : ScTree) : ScTree :=
         (.node (n + 1) [])))
     [] (fun _ _ child grown => child :: grown) tree
 
-def scGraph : ℕ → ScTree
+noncomputable def scGraph : ℕ → ScTree
   | 0 => .node 0 []
   | n + 1 => scGrow n (scGraph n)
 
-def scCountLabel (tree : ScTree) (target : ℕ) : ℕ :=
+noncomputable def scCountLabel (tree : ScTree) (target : ℕ) : ℕ :=
   ScTree.rec (motive_1 := fun _ => ℕ) (motive_2 := fun _ => List ℕ)
     (fun label _ counts => (if label = target then 1 else 0) + counts.sum)
     [] (fun _ _ count counts => count :: counts) tree
