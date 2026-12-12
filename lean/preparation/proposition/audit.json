@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At two zero arguments all five factorials are one, giving the initial count of one.",
+      "clause": "super-catalan",
+      "conclusion": "The factorial quotient is the super Catalan number prescribed for the stage count after setting the first argument to zero.",
+      "definitions": "Definition Five dot One has the two doubled factorials in the numerator and the three factorials of the arguments and their sum in the denominator.",
+      "dependencies": "The Lean definition uses natural factorials and rational division supplied by Mathlib.",
+      "hypotheses": "The rational cast gives a quotient of integers whose denominator is positive by positivity of factorials.",
+      "nonvacuity": "The factorial expression is defined on the full pair of natural number arguments and gives the prescribed value at every stage.",
+      "quantifiers": "Both arguments of the factorial expression range over the natural numbers. The conjecture uses the first argument zero.",
+      "scope_and_credit": "Definition Five dot One belongs to the original source cited for Caldwell and coauthors’ graph conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At stage zero there is exactly one vertex labeled zero, with no edges. The successor rule also applies to that initial graph.",
+      "clause": "base-and-retention",
+      "conclusion": "The construction keeps every old edge and label and adds one outgoing edge to each new leaf, giving a rooted directed tree.",
+      "definitions": "The empty child list gives the isolated root. Recursive growth preserves the old child positions and appends new leaves.",
+      "dependencies": "The growth uses the tree recursor on the old children. The new noncomputable annotations address code generation while retaining its equations.",
+      "hypotheses": "The old graph at each stage is the one already generated, starting with the isolated vertex labeled zero.",
+      "nonvacuity": "Each successor keeps the root and preserves the separate positions of duplicate child subtrees as distinct vertices.",
+      "quantifiers": "The recursion supplies a graph for stage zero and recursively for the successor of every natural stage.",
+      "scope_and_credit": "Definition Five dot Two fixes the construction for the original conjecture. Figure Six illustrates the first four stages.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The path of length zero contributes one when the root label equals the target and contributes zero otherwise.",
+      "clause": "old-paths",
+      "conclusion": "The recursive sum counts each path of positive length once, according to its first edge, and the endpoint test is performed at length zero.",
+      "definitions": "The paths start at the current vertex, follow outgoing child edges, and reach vertices labeled with the old stage.",
+      "dependencies": "The path recursion decreases the length and its successor equation sums over child positions inside the old tree.",
+      "hypotheses": "All paths are taken before appending leaves. Each child list position contributes its own paths even when subtrees have equal data.",
+      "nonvacuity": "The old graph has a root, and the initial root alone gives one path to label zero at length zero.",
+      "quantifiers": "The growth rule considers every vertex of the old graph and every length from zero through the old stage inclusive.",
+      "scope_and_credit": "Definition Five dot Two fixes both path direction and terminal label. The paragraph just before Conjecture Five dot Three confirms the trivial path.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the divisor is one and the matching current label contributes two new leaves. A zero path count contributes no leaves.",
+      "clause": "weighted-attachment",
+      "conclusion": "Appending the sum of replicas gives the same children as adjoining each quota separately, with one outgoing edge per child and successor stage labels.",
+      "definitions": "The quota doubles the old path count and divides by two raised to the length. The generated trees make this quotient an integer.",
+      "dependencies": "The fixed Trureturing invariant for the corresponding generated trees gives exact division throughout. The target uses a finite sum over the allowed lengths.",
+      "hypotheses": "The old graph is the only input to the path counts. The exactness of natural division follows from divisibility of each such old path count by the stated power of two.",
+      "nonvacuity": "The initial root yields two new leaves. Their equal labels and equal subtree data still occupy separate child positions.",
+      "quantifiers": "At every old vertex and for every length in the inclusive range, the growth rule adds the quota for that vertex and length.",
+      "scope_and_credit": "This is the attachment weight in Definition Five dot Two. The Trureturing module supplies the recorded divisibility argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Stage zero is included in both conjuncts, and the old graph determines all path counts for each successor.",
+      "clause": "all-stages",
+      "conclusion": "Both the stage label count and the descendant subtree condition must hold at each stage.",
+      "definitions": "The natural stage calls the unique tree recursion with fixed base and growth. The generated graph is the subject of both obligations.",
+      "dependencies": "The first conjunct depends on the label count and super Catalan definitions. The second depends on subtree reachability and the shifted isomorphism.",
+      "hypotheses": "The conjecture assumes the fixed graph construction and places no further restriction on the natural stage.",
+      "nonvacuity": "The stage recursion gives an actual graph at every natural stage and a root to which the descendant condition applies.",
+      "quantifiers": "The outer universal quantifier ranges over every natural stage and places both axioms under the same stage quantifier.",
+      "scope_and_credit": "Conjecture Five dot Three asks for precisely the first and second axioms. The authors address the leaf axiom separately in the preceding paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial graph has one vertex, and the value of the factorial quotient for its two zero arguments is one.",
+      "clause": "axiom-one",
+      "conclusion": "The stage label count at a positive stage equals the number just added. Its rational cast is the quantity equated with the factorial quotient.",
+      "definitions": "The label count sums over all child occurrences and includes the root on a label match. Growth at a positive stage appends only vertices with the new label.",
+      "dependencies": "The dossier partitions the new leaves by source label and path length, then uses the fixed theorem for Conjecture Five dot Six. The target states the count itself.",
+      "hypotheses": "The old labels are bounded by the preceding stage because the root and each attachment carry the label of their creation stage.",
+      "nonvacuity": "The initial vertex and the leaves added along paths of length zero supply actual instances of the claimed counts.",
+      "quantifiers": "At every natural stage the graph has the specified number of vertices bearing its stage label, including the initial stage.",
+      "scope_and_credit": "Axiom One in Definition One dot Seven specifies the initial size and increases. Caldwell and coauthors ask for it in Conjecture Five dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole tree compares with its own stage and zero shift. A new leaf compares with the isolated initial root with its birth label as shift.",
+      "clause": "axiom-two",
+      "conclusion": "The comparison tree has the same directed rooted structure and, after increasing all its labels by the witness shift, the same labels at matched vertices.",
+      "definitions": "Selecting child positions reaches every induced descendant subtree. A recursive bijection of positions is a rooted directed isomorphism with one common label offset.",
+      "dependencies": "The fixed construction gives each vertex maximum remaining depth equal to the current stage minus its label. A rooted isomorphism preserves that depth and hence forces the shared shift.",
+      "hypotheses": "The input subtree is rooted at a vertex of the actual stage tree. Its isomorphism uses the same shift at the root and recursively at every matched child.",
+      "nonvacuity": "Every vertex occurrence is accessible by a position path. Equal subtree values meet the same assertion regardless of which occurrence produced them.",
+      "quantifiers": "For every stage and every vertex, there exist a comparison stage at most the current stage and a single natural upward label shift.",
+      "scope_and_credit": "Definition One dot Five and Axiom Two give the scope. Figure Seven and its explanation use upward shifts. The later Trureturing dossier gives a written induction for this axiom.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce21b2706455db65af28bc880561567107d0f2a3cfd71cabe1f279e40098ab1e",
+  "repository": "lean4human/L4H-20261211-070349-6361-CaldwellSuperCatalanActionGraphAxioms",
+  "reviewer_operation": "site-review-FuegDHMAwG-YCP30UrPIxEnkX76RVRxTRhnoplw83WY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture Five dot Three in the first arXiv version explicitly requires both axioms for all stages of the single sequence in Definition Five dot Two. The sources on page three and page four specify the descendant subtree and the two axioms. The definitions on page fifteen supply the factorial ratio and the complete weighted attachment rule, including the nonnegative range of path lengths. The example on pages fifteen and sixteen explains the upward shift. The Lean target preserves the initial root, old graph path counts with vertex multiplicity, the vertex count at every stage, and a shifted rooted isomorphism at every vertex. The fixed Trureturing result covers the weighted path table identity used in the written proof of the first axiom. The dossier gives a written induction for the second axiom.",
+  "source_digest": "d65db059397f50e0607f3c77ca985b98afd30df32ccfb22d46acd8bb4a5e3daa",
+  "target_id": "proposition"
+}
