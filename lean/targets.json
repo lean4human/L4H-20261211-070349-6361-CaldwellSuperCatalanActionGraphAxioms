@@ -38,11 +38,11 @@
         "locator": "Conjecture Five dot Three on page fifteen of the first arXiv version. See Definition One dot Five on page three, Definition One dot Seven on page four, Definitions Five dot One and Five dot Two on page fifteen, and Figure Seven with its discussion on pages fifteen and sixteen.",
         "path": "README.md",
         "prior_credit": "Caldwell and coauthors posed the two-axiom conjecture. The Trureturing dossier derives the vertex count from its formal proof of Conjecture Five dot Six and gives a paper induction for the shifted subtree isomorphisms.",
-        "revision": "a51112af890841230a0736e474e9dd434e28da12",
-        "sha256": "ad999d8447ad15fc143ad135a2456a243cf939b27f006c14b43b24095f62b9de"
+        "revision": "f404ca56b0a159abd74df89eb21ec6f70805c9d7",
+        "sha256": "d65db059397f50e0607f3c77ca985b98afd30df32ccfb22d46acd8bb4a5e3daa"
       },
       "state": "preparing",
-      "target_digest": "3bf7034e9a0776a822feae22ca95825d0f227f413ee9143324eabd3f8c75486e"
+      "target_digest": "1ad492f9e7db65327b8e74fb43f766e0153c02db5f92cd5ab8594c515b2c3fe0"
     }
   }
 }
